@@ -1,0 +1,53 @@
+
+const username = document.querySelector('#username-recovery');
+const new_password = document.querySelector('#new-password-recovery');
+const confirmm_password = document.querySelector('#confirm-new-password-recovery');
+const button = document.querySelector('#button-recovery');
+
+button.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    const usernameValue = username.value; 
+    const newPasswordValue = new_password.value; 
+    const confirmNewpasswordValue = confirmm_password.value; 
+
+    const usernameSession = sessionStorage.getItem('username');
+    if (
+        usernameValue ==='' || newPasswordValue ===''|| confirmNewpasswordValue ===''
+    ){
+        alert('Preencha todos os campos.');
+        return
+    }
+
+    if (usernameValue != usernameSession) {
+        alert('Usuario diferente do cadastrado!.');
+        return
+    }
+        
+
+    if (newPasswordValue!=confirmNewpasswordValue) {
+        alert('Senhas não são compatíveis');
+        return;
+    };
+    sessionStorage.setItem('password', newPasswordValue);
+    alert('Senha recuperada com sucesso.');
+
+    window.location.href = './login.html'
+
+});
+
+const checkbox = document.querySelector('#checkbox-recovery');
+checkbox.addEventListener('change', () => {
+    const type = new_password.getAttribute('type');
+
+    if (type === 'password') {
+        new_password.setAttribute('type', 'text');
+        confirmm_password.setAttribute('type', 'text');
+        return;
+
+    };
+
+    new_password.setAttribute('type', 'password');
+    confirmm_password.setAttribute('type', 'password');
+
+});
